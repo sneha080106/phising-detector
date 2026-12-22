@@ -1,0 +1,56 @@
+# Phishing Website Detector (machine learning)
+
+Paste a link and the model says whether it looks like phishing.
+The link is only read as text and is never opened.
+
+## Run it
+    pip install -r requirements.txt
+    python train.py          # downloads the data, trains, saves model.joblib
+    python app.py            # open http://127.0.0.1:5000
+    python predict.py http://example.com/login
+    python test_detector.py
+
+## How it works
+1. **Data:** public list of labelled URLs from github.com/ESDAUNG/PhishDataset
+   (54,754 after removing duplicates, 4,774 of them phishing). Check its terms
+   before redistributing it.
+2. **Cleaning:** `http(s)://` and `www.` are removed, so the model cannot use
+   them as a shortcut (most safe URLs in this data had both).
+3. **Features:** 23 hand-made URL features, or character n-grams (3 to 5 letters).
+4. **Models:** Logistic Regression, Random Forest, Gradient Boosting, and
+   character n-grams with Logistic Regression.
+5. **Split:** train, validation and test never share a website.
+6. **Trusted list:** exact matches of a few well-known hosts are not flagged.
+
+## Results
+Best model by validation F1: character n-grams + Logistic Regression.
+
+Validation:
+
+| Model | Accuracy | Precision | Recall | F1 |
+|---|---|---|---|---|
+| Logistic Regression | 91.0% | 45.8% | 75.4% | 0.570 |
+| Random Forest | 94.4% | 62.1% | 75.5% | 0.682 |
+| Gradient Boosting | 92.1% | 49.8% | 80.9% | 0.617 |
+| Char n-grams + LR | 96.5% | 80.2% | 74.4% | 0.772 |
+
+Test (model only, without the trusted list, cut-off 0.5):
+accuracy 96.6%, precision 87.5%, recall 74.7%, F1 0.806.
+It caught 777 of 1,040 phishing links and raised 111 false alarms
+on 9,936 safe ones.
+
+Accuracy alone is misleading here: calling everything safe would already
+score about 90%.
+
+## Limitations
+- About 1 in 4 phishing links in the test set was missed.
+- Real login and shopping pages of sites not on the trusted list may be flagged.
+- It looks only at the URL, not the page, domain age or certificate.
+- The web page labels scores from 70% "Likely phishing" and from 40% "Suspicious".
+  These cut-offs were chosen by hand.
+
+## Ideas to extend
+- Add more safe login pages to the training data
+- Use a large popular-sites list instead of the small trusted list
+- Add domain age (WHOIS) and certificate features
+- Make a browser extension that calls the app
