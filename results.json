@@ -1,0 +1,41 @@
+{
+  "validation": {
+    "Logistic Regression": {
+      "accuracy": 0.9099378881987578,
+      "precision": 0.4575971731448763,
+      "recall": 0.7540029112081513,
+      "f1": 0.5695437053326003
+    },
+    "Random Forest": {
+      "accuracy": 0.9442144007361398,
+      "precision": 0.6208133971291866,
+      "recall": 0.7554585152838428,
+      "f1": 0.6815495732107683
+    },
+    "Gradient Boosting": {
+      "accuracy": 0.9205198987807683,
+      "precision": 0.4982078853046595,
+      "recall": 0.8093158660844251,
+      "f1": 0.6167498613422074
+    },
+    "Character n-grams + Logistic Regression": {
+      "accuracy": 0.966528640441684,
+      "precision": 0.8123028391167192,
+      "recall": 0.7496360989810772,
+      "f1": 0.7797123391370174
+    }
+  },
+  "best": "Character n-grams + Logistic Regression",
+  "test": {
+    "accuracy": 0.965652332361516,
+    "precision": 0.8745762711864407,
+    "recall": 0.7442307692307693,
+    "f1": 0.8041558441558442
+  },
+  "test_counts": {
+    "tn": 9825,
+    "fp": 111,
+    "fn": 266,
+    "tp": 774
+  }
+}
