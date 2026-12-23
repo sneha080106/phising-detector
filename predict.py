@@ -1,12 +1,14 @@
 """Check URLs from the command line: python predict.py <url> [<url> ...]"""
 import sys
+from pathlib import Path
 
 import joblib
 
 from features import warning_signs
 from trusted import is_trusted
 
-bundle = joblib.load("model.joblib")
+# use the retrained model (step 2) when it exists
+bundle = joblib.load("model_v2.joblib" if Path("model_v2.joblib").exists() else "model.joblib")
 
 
 def check(url: str) -> dict:
