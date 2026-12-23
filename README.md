@@ -54,3 +54,22 @@ score about 90%.
 - Use a large popular-sites list instead of the small trusted list
 - Add domain age (WHOIS) and certificate features
 - Make a browser extension that calls the app
+
+## Step 1 and 2: newer data and retraining
+    python prepare_data.py   # builds data/step1/
+    python retrain.py        # saves model_v2.joblib, which the app then uses
+
+Links flagged at score 40 or more (what the app shows as Suspicious or worse),
+measured on 23 Dec 2026, without the trusted list:
+
+| Test | Old model | New model |
+|---|---|---|
+| Original test: phishing caught (of 1,040) | 835 | 775 |
+| Original test: false alarms (of 9,936) | 174 | 154 |
+| New phishing caught (of 195) | 81 | 62 |
+| Account pages: false alarms (of 424) | 132 | 27 |
+
+The new model raises far fewer false alarms but catches less phishing at the
+same cut-off. Cut-off comparisons were looked at on the test files, so treat
+them as optimistic. Delete model_v2.joblib to go back to the old model.
+The OpenPhish free feed is for non-commercial use.
