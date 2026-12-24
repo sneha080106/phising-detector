@@ -4,6 +4,7 @@ from pathlib import Path
 
 import joblib
 
+from explain import highlight
 from features import warning_signs
 from trusted import is_trusted
 
@@ -13,10 +14,12 @@ bundle = joblib.load("model_v2.joblib" if Path("model_v2.joblib").exists() else 
 
 def check(url: str) -> dict:
     p = float(bundle["model"].predict_proba([url])[0][1])
-    verdict = "Likely phishing" if p >= 0.7 else "Suspicious" if p >= 0.4 else "Looks safe"
+    verdict = "Likely phishing" if p >= 0.7 else "Suspicious" if p >= 0.3 else "Looks safe"
     if is_trusted(url):
         verdict = "Known site"
-    return {"url": url, "score": p, "verdict": verdict, "signs": warning_signs(url)}
+    flagged = verdict in ("Suspicious", "Likely phishing")
+    parts = highlight(bundle["model"], url) if flagged else []
+    return {"url": url, "score": p, "verdict": verdict, "signs": warning_signs(url), "parts": parts}
 
 
 if __name__ == "__main__":
@@ -27,3 +30,6 @@ if __name__ == "__main__":
         print(f"{r['verdict']:16s} {r['score']:.0%}  {u}")
         for s in r["signs"]:
             print("                  -", s)
+        risky = [text for text, flag in r["parts"] if flag]
+        if risky:
+            print("                  Risky parts:", " | ".join(risky))
