@@ -15,6 +15,8 @@ PAGE = """<!doctype html>
  .card{margin-top:24px;padding:16px;border-radius:10px;border:2px solid;overflow-wrap:anywhere}
  .safe{border-color:#2e7d32}.warn{border-color:#b26a00}.bad{border-color:#c62828}
  small{color:#777}
+ mark{background:#ffd5d5;color:#8a0000}
+ .link{font-family:monospace;font-size:15px}
 </style>
 <h1>Phishing URL Detector</h1>
 <form method="post">
@@ -26,6 +28,10 @@ PAGE = """<!doctype html>
  <h2>{{ r.verdict }}</h2>
  {% if r.verdict == 'Known site' %}<p>This exact host is on the trusted list.</p>{% endif %}
  <p>Model phishing score: {{ '%.0f'|format(r.score*100) }} / 100</p>
+ {% if r.parts %}
+ <p>Parts that raised the score:</p>
+ <p class="link">{% for text, risky in r.parts %}{% if risky %}<mark>{{ text }}</mark>{% else %}{{ text }}{% endif %}{% endfor %}</p>
+ {% endif %}
  {% if r.signs %}<ul>{% for s in r.signs %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
 </div>
 {% endif %}
