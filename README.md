@@ -46,7 +46,7 @@ score about 90%.
 - About 1 in 4 phishing links in the test set was missed.
 - Real login and shopping pages of sites not on the trusted list may be flagged.
 - It looks only at the URL, not the page, domain age or certificate.
-- The web page labels scores from 70% "Likely phishing" and from 40% "Suspicious".
+- The web page labels scores from 70% "Likely phishing" and from 30% "Suspicious".
   These cut-offs were chosen by hand.
 
 ## Ideas to extend
@@ -55,12 +55,17 @@ score about 90%.
 - Add domain age (WHOIS) and certificate features
 - Make a browser extension that calls the app
 
+## Step 3: explaining the verdict
+For Suspicious and Likely phishing links, the page highlights the parts that
+raised the score (`explain.py`). This shows what the model reacted to, not proof
+that a part is dangerous. "Suspicious" now starts at a score of 30.
+
 ## Step 1 and 2: newer data and retraining
     python prepare_data.py   # builds data/step1/
     python retrain.py        # saves model_v2.joblib, which the app then uses
 
-Links flagged at score 40 or more (what the app shows as Suspicious or worse),
-measured on 23 Dec 2026, without the trusted list:
+Links flagged at score 40 or more (the earlier cut-off), measured on
+23 Dec 2026, without the trusted list:
 
 | Test | Old model | New model |
 |---|---|---|
@@ -73,3 +78,7 @@ The new model raises far fewer false alarms but catches less phishing at the
 same cut-off. Cut-off comparisons were looked at on the test files, so treat
 them as optimistic. Delete model_v2.joblib to go back to the old model.
 The OpenPhish free feed is for non-commercial use.
+
+The app now flags from 30. New model at that cut-off: 828 of 1,040 original
+phishing caught, 228 of 9,936 false alarms, 84 of 195 new phishing caught,
+39 of 424 account pages wrongly flagged.
