@@ -60,6 +60,11 @@ For Suspicious and Likely phishing links, the page highlights the parts that
 raised the score (`explain.py`). This shows what the model reacted to, not proof
 that a part is dangerous. "Suspicious" now starts at a score of 30.
 
+## Step 4: email / SMS scanner
+Open http://127.0.0.1:5000/message and paste a message. Up to 30 links are found
+(`scanner.py`) and checked. Links without http:// or www. are found only for
+common endings, so some may be missed.
+
 ## Step 1 and 2: newer data and retraining
     python prepare_data.py   # builds data/step1/
     python retrain.py        # saves model_v2.joblib, which the app then uses
