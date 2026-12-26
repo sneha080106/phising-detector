@@ -65,6 +65,24 @@ Open http://127.0.0.1:5000/message and paste a message. Up to 30 links are found
 (`scanner.py`) and checked. Links without http:// or www. are found only for
 common endings, so some may be missed.
 
+## Combined model (current app model)
+    python combine.py    # needs data/step1, saves model_v3.joblib
+
+Character n-grams plus the 23 URL features, with Logistic Regression.
+At cut-off 30, without the trusted list, measured 26 Dec 2026:
+
+| Test | model_v2 | model_v3 |
+|---|---|---|
+| Original test: phishing caught (of 1,040) | 828 | 890 |
+| Original test: false alarms (of 9,936) | 228 | 287 |
+| Fresh feed links caught (of 133) | 68 | 90 |
+| Account pages wrongly flagged (of 424) | 39 | 53 |
+
+It catches more phishing and raises more false alarms. On the 195 earlier
+"new phishing" links it catches 167, but 125 of those links come from one
+website, so do not quote that figure. Highlighting covers only the character
+patterns, not the URL features. Delete model_v3.joblib to go back.
+
 ## Step 1 and 2: newer data and retraining
     python prepare_data.py   # builds data/step1/
     python retrain.py        # saves model_v2.joblib, which the app then uses
