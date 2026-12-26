@@ -9,6 +9,9 @@ def highlight(model, url: str) -> list:
     """
     steps = getattr(model, "named_steps", {})
     vectorizer = steps.get("tfidfvectorizer")
+    union = steps.get("featureunion")
+    if union is not None:  # combined model: the n-gram part comes first
+        vectorizer = union.transformer_list[0][1].named_steps["tfidfvectorizer"]
     classifier = steps.get("logisticregression")
     if vectorizer is None or classifier is None:
         return []
