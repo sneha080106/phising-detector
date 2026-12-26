@@ -8,8 +8,9 @@ from explain import highlight
 from features import warning_signs
 from trusted import is_trusted
 
-# use the retrained model (step 2) when it exists
-bundle = joblib.load("model_v2.joblib" if Path("model_v2.joblib").exists() else "model.joblib")
+# use the newest model that exists
+bundle = joblib.load(next(f for f in ("model_v3.joblib", "model_v2.joblib", "model.joblib")
+                          if Path(f).exists()))
 
 
 def check(url: str) -> dict:
